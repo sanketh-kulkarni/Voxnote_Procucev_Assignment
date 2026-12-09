@@ -220,6 +220,7 @@ async function loadList(){
       <div class="acts">
         <button class="btn" data-a="edit">Edit</button>
         <button class="btn" data-a="copy">Copy</button>
+        <button class="btn" data-a="download">Download</button>
         <button class="btn del" data-a="del">Delete</button>
       </div>
     </article>`).join("");
@@ -230,6 +231,7 @@ $("#list").onclick=async e=>{
   const id=b.closest(".item").dataset.id,t=$("#list")._items[id];
   if(b.dataset.a==="edit")openDlg(t);
   if(b.dataset.a==="copy"){await navigator.clipboard.writeText(t.text);toast("Copied")}
+  if(b.dataset.a==="download"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t.text],{type:"text/plain;charset=utf-8"}));a.download=(t.title||"transcript").replace(/[^\w\- ]+/g,"")+".txt";a.click()}
   if(b.dataset.a==="del"&&confirm("Delete this transcript?")){await api("DELETE","/api/transcriptions/"+id);toast("Deleted");loadList()}
 };
 let editing=null;
