@@ -8,7 +8,7 @@ import httpx
 from fastapi import Depends, FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import Column, DateTime, Integer, String, Text, create_engine
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
@@ -50,10 +50,9 @@ def get_db():
 
 
 class TranscriptionIn(BaseModel):
-    title: Optional[str] = "Untitled"
-    text: str
+    title: Optional[str] = Field("Untitled", max_length=200)
+    text: str = Field(..., min_length=1)
     language: Optional[str] = "Hindi + Kannada + English"
-
 
 def to_dict(t: Transcription):
     return {
