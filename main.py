@@ -93,7 +93,6 @@ def get_item(item_id: int, db: Session = Depends(get_db)):
         raise HTTPException(404, "Not found")
     return to_dict(t)
 
-
 @app.put("/api/transcriptions/{item_id}")
 def update_item(item_id: int, body: TranscriptionIn, db: Session = Depends(get_db)):
     t = db.get(Transcription, item_id)
