@@ -9,7 +9,7 @@ A web app that transcribes speech in near real time, including sentences that mi
 ## How it works
 1. The browser captures mic audio, converts it to 16 kHz mono WAV, and sends a chunk every ~3 seconds over a WebSocket. Silent chunks are skipped.
 2. The server sends each chunk to Gemini, which handles code-switching between languages, and streams the text back.
-3. When you stop recording, the transcript is saved through the REST API.
+3. When you stop recording, the transcript is saved through the REST API .
 
 ## Features
 - Live transcription of Hindi, Kannada, English and mixed speech
