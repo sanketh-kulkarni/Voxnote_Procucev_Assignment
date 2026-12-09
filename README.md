@@ -4,12 +4,18 @@ A web app that transcribes speech in near real time, including sentences that mi
 
 **Stack:** FastAPI, WebSocket streaming, Gemini API (audio transcription), SQLAlchemy, PostgreSQL (SQLite locally), vanilla JS
 
-**Live demo:** <your Render link>
+**Live demo:** https://voxnoteprocucevassignment.vercel.app/
 
 ## How it works
 1. The browser captures mic audio, converts it to 16 kHz mono WAV, and sends a chunk every ~3 seconds over a WebSocket. Silent chunks are skipped.
 2. The server sends each chunk to Gemini, which handles code-switching between languages, and streams the text back.
 3. When you stop recording, the transcript is saved through the REST API.
+
+## Features
+- Live transcription of Hindi, Kannada, English and mixed speech
+- Output in native scripts (Devanagari, Kannada, Latin) or all in Roman letters
+- History dashboard with create, read, search, update, delete and copy
+- Works on desktop and mobile browsers
 
 ## Run locally
 1. Get a free API key at https://aistudio.google.com/apikey
@@ -29,10 +35,17 @@ A web app that transcribes speech in near real time, including sentences that mi
 
 Locally the app uses SQLite (`voxnote.db`), so no database setup is needed.
 
-## Deploy (Render)
-1. Create a free PostgreSQL database and copy its Internal Database URL.
-2. Create a Web Service from this repo with the Docker runtime.
-3. Add the environment variables `GEMINI_API_KEY`, `GEMINI_MODEL` and `DATABASE_URL`.
+## Deploy (Vercel)
+1. Push the repo to GitHub and import it in Vercel.
+2. Add the environment variables `GEMINI_API_KEY`, `GEMINI_MODEL` and `DATABASE_URL` (a hosted PostgreSQL URL, for example from Neon or Supabase).
+3. Deploy.
+
+## Environment variables
+| Name | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Gemini API key used for transcription |
+| `GEMINI_MODEL` | Gemini model name (default `gemini-3.5-flash`) |
+| `DATABASE_URL` | PostgreSQL connection string (falls back to local SQLite if unset) |
 
 ## API
 - `GET /api/transcriptions?q=` list and search
@@ -42,6 +55,16 @@ Locally the app uses SQLite (`voxnote.db`), so no database setup is needed.
 - `DELETE /api/transcriptions/{id}` delete
 - `WS /ws/transcribe?mode=mixed|roman` live transcription
 
+## Project structure
+```
+main.py            FastAPI app, database models, REST API, WebSocket
+static/index.html  Frontend (recorder and history dashboard)
+requirements.txt   Python dependencies
+Dockerfile         Container build
+.env.example       Example environment variables
+```
+
 ## Notes
 - Never commit your `.env` file. It is listed in `.gitignore`.
 - Transcription arrives in about 3-second chunks, so it is near real time rather than word by word.
+- Accuracy depends on audio quality and the Gemini model.
